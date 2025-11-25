@@ -1,0 +1,38 @@
+<head>
+    <meta charset="UTF-8">
+    <title>Detail Berita - Ansor Sebangki</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="container header-wrapper">
+        <img src="img/logo.png" class="logo">
+        <nav>
+            <a href="index.html">Beranda</a>
+            <a href="berita.html">Berita</a>
+        </nav>
+    </div>
+</header>
+
+<div class="container" id="detail"></div>
+
+<script>
+let params = new URLSearchParams(location.search);
+let id = params.get("id");
+
+fetch("data/berita.json")
+    .then(r => r.json())
+    .then(data => {
+        let b = data.find(x => x.id == id);
+        document.getElementById("detail").innerHTML = `
+            <h1>${b.judul}</h1>
+            <img src="${b.img}" style="width:100%; margin-bottom:20px;">
+            <p>${b.isi}</p>
+        `;
+    });
+</script>
+
+</body>
+</html>
